@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <script src="auth.js"></script>
+
+    <script>
+
+        requireLogin();
+
+    </script>
+
+<div class="container">
+
+    <h2>Authentication & Authorization Demo</h2>
+
+    <div id="welcome"></div>
+
+    <br>
+
+    <button id="adminBtn" style="display:none;">
+        Go to Admin Panel
+    </button>
+
+    <br><br>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+    <script>
+        const user = getCurrentUser();
+        
+        const permissions = {
+            admin: [
+                "View Dashboard",
+                "Access Admin Panel",
+                "Manage Users",
+                "View Reports",
+                "Logout"
+            ],
+            user: [
+                "View Dashboard",
+                "Update Profile",
+                "View Personal Data",
+                "Logout"
+            ]
+        };
+        
+        document.getElementById("welcome").innerHTML = `
+            <h3>Welcome, ${user.username}</h3>
+            <p><strong>Role:</strong> ${user.role.toUpperCase()}</p>
+        
+            <h4>Your Permissions</h4>
+        
+            <ul style="text-align:left; margin-top:10px;">
+                ${permissions[user.role].map(p => `<li>${p}</li>`).join("")}
+            </ul>
+        `;
+        
+        if (user.role === "admin") {
+            adminBtn.style.display = "block";
+            adminBtn.onclick = () => location.href = "admin.html";
+        } else {
+            adminBtn.style.display = "none";
+        }
+        </script>
+
+</body>
+
+</html>
